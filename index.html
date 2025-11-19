@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan O&M Stasiun Cuaca</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; }
+        .form-section { @apply bg-white p-6 rounded-lg shadow-md mb-6 border-t-4 border-teal-600; }
+        .form-label { @apply block text-sm font-bold text-gray-700 mb-2; }
+        .form-input, .form-textarea, .form-select { @apply w-full p-3 border border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500; }
+        .form-button { @apply w-full bg-teal-700 text-white font-bold py-4 px-4 rounded-lg shadow-lg hover:bg-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 transition-all duration-150 disabled:opacity-50 disabled:cursor-wait; }
+        h1 { @apply text-2xl font-bold text-gray-900; }
+        h2 { @apply text-lg font-bold text-teal-800 border-b border-gray-200 pb-2 mb-4 uppercase; }
+        .sub-label { @apply text-xs text-gray-500 font-normal ml-1; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-3xl mx-auto">
+        <div class="bg-white p-6 rounded-lg shadow-xl mb-6 text-center border-b-4 border-teal-800">
+            <h1 class="mb-2">LAPORAN O&M STASIUN CUACA</h1>
+            <p class="text-gray-600 text-sm font-semibold">DAILY WEATHER STATION CONDITION REPORT</p>
+            <p class="text-xs text-gray-500 mt-1">Temporary MET/Weather Station O&M (Keppel/MEG)</p>
+        </div>
+
+        <form id="reportForm" class="space-y-6">
+
+            <!-- BAGIAN 1: INFO DASAR -->
+            <div class="form-section">
+                <h2>Bagian 1: Informasi Dasar / Basic Info</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="tanggal" class="form-label">Tanggal / Date</label>
+                        <input type="date" id="tanggal" class="form-input" required>
+                    </div>
+                    <div>
+                        <label for="waktu" class="form-label">Waktu Inspeksi / Time</label>
+                        <input type="time" id="waktu" class="form-input" required>
+                    </div>
+                    <div>
+                        <label for="namaPIC" class="form-label">Nama PIC / Reporter Name</label>
+                        <input type="text" id="namaPIC" class="form-input" placeholder="Nama lengkap..." required>
+                    </div>
+                    <div>
+                        <label for="cuaca" class="form-label">Kondisi Cuaca / Weather</label>
+                        <input type="text" id="cuaca" class="form-input" placeholder="Cerah / Hujan / Mendung..." required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BAGIAN 2: FUNGSI ALAT -->
+            <div class="form-section">
+                <h2>Bagian 2: Status Fungsi Alat / Functionality</h2>
+                <div class="space-y-4">
+                    <div>
+                        <label class="form-label">1. Stasiun Online/Menyala? <span class="sub-label">(Online/On?)</span></label>
+                        <input type="text" id="om_func1" class="form-input" placeholder="Ya, lampu indikator berkedip..." required>
+                    </div>
+                    <div>
+                        <label class="form-label">2. Kondisi Solar Panel? <span class="sub-label">(Solar Panel Condition?)</span></label>
+                        <input type="text" id="om_func2" class="form-input" placeholder="Bersih / Kotor / Terhalang..." required>
+                    </div>
+                    <div>
+                        <label class="form-label">3. Kondisi Sensor Angin? <span class="sub-label">(Wind Sensor?)</span></label>
+                        <input type="text" id="om_func3" class="form-input" placeholder="Berputar lancar / Macet..." required>
+                    </div>
+                    <div>
+                        <label class="form-label">4. Kondisi Sensor Radiasi? <span class="sub-label">(Radiation Sensor?)</span></label>
+                        <input type="text" id="om_func4" class="form-input" placeholder="Bersih / Berembun..." required>
+                    </div>
+                    <div>
+                        <label class="form-label">5. Kondisi Tiang & Penyangga? <span class="sub-label">(Pole/Stand?)</span></label>
+                        <input type="text" id="om_func5" class="form-input" placeholder="Kokoh / Berkarat / Miring..." required>
+                    </div>
+                    <div>
+                        <label class="form-label">6. Catatan Fungsional <span class="sub-label">(Functional Notes)</span></label>
+                        <textarea id="om_func_notes" rows="2" class="form-textarea" placeholder="Catatan jika ada kerusakan atau keanehan..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BAGIAN 3: LINGKUNGAN -->
+            <div class="form-section">
+                <h2>Bagian 3: Kondisi Lingkungan / Environment</h2>
+                <div class="space-y-4">
+                    <div>
+                        <label class="form-label">1. Kondisi Tanah? <span class="sub-label">(Ground Condition?)</span></label>
+                        <input type="text" id="om_env1" class="form-input" placeholder="Kering / Basah / Berlumpur / Erosi..." required>
+                    </div>
+                    <div>
+                        <label class="form-label">2. Rumput Menghalangi Panel? <span class="sub-label">(Grass Blocking?)</span></label>
+                        <select id="om_env2" class="form-select" required>
+                            <option value="Tidak / No">Tidak / No</option>
+                            <option value="Ya / Yes">Ya / Yes</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="form-label">3. Perkiraan Tinggi Rumput? <span class="sub-label">(Grass Height?)</span></label>
+                        <input type="text" id="om_env3" class="form-input" placeholder="Contoh: 10 cm / Setinggi lutut..." required>
+                    </div>
+                    <div>
+                        <label class="form-label">4. Hewan Liar / Sarang? <span class="sub-label">(Wild Animals/Nests?)</span></label>
+                        <input type="text" id="om_env4" class="form-input" placeholder="Tidak ada / Ada sarang tawon..." required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BAGIAN 4: KEAMANAN -->
+            <div class="form-section">
+                <h2>Bagian 4: Keamanan & Sosial / Security</h2>
+                <div class="space-y-4">
+                    <div>
+                        <label class="form-label">1. Kondisi Pagar? <span class="sub-label">(Fence Condition?)</span></label>
+                        <input type="text" id="om_sec1" class="form-input" placeholder="Baik / Rusak / Gembok hilang..." required>
+                    </div>
+                    <div>
+                        <label class="form-label">2. Tanda Orang Asing? <span class="sub-label">(Stranger Signs - Trash/Footprints?)</span></label>
+                        <input type="text" id="om_sec2" class="form-input" placeholder="Tidak ada / Ada sampah baru..." required>
+                    </div>
+                    <div>
+                        <label class="form-label">3. Gangguan Warga/Sabotase? <span class="sub-label">(Disturbance?)</span></label>
+                        <input type="text" id="om_sec3" class="form-input" placeholder="Aman / Ada gangguan..." required>
+                    </div>
+                    <div>
+                        <label class="form-label">4. Catatan Keamanan <span class="sub-label">(Security Notes)</span></label>
+                        <textarea id="om_sec_notes" rows="2" class="form-textarea" placeholder="Detail keamanan jika ada masalah..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LAPORAN TAMBAHAN -->
+            <div class="form-section">
+                <h2>Laporan Tambahan / Additional Report</h2>
+                <div>
+                    <label class="form-label">Masalah Penting Lainnya? <span class="sub-label">(Other Urgent Issues?)</span></label>
+                    <textarea id="catatanTambahan" rows="3" class="form-textarea" placeholder="Contoh: Perlu jadwal potong rumput minggu depan..."></textarea>
+                </div>
+            </div>
+
+            <!-- BUKTI FOTO -->
+            <div class="form-section">
+                <h2>Bukti Foto / Photo Evidence (Wajib)</h2>
+                <div class="bg-yellow-50 p-4 rounded-md border border-yellow-200 mb-4">
+                    <p class="text-sm text-yellow-800"><strong>Instruksi:</strong> Ambil minimal 3 foto (1. Foto seluruh stasiun, 2. Foto area sekitar, 3. Detail jika ada masalah).</p>
+                </div>
+                <div>
+                    <label for="photoUpload" class="form-label">Upload Foto</label>
+                    <input type="file" id="photoUpload" class="w-full text-sm text-gray-500 file:mr-4 file:py-3 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-bold file:bg-teal-50 file:text-teal-700 hover:file:bg-teal-100" accept="image/jpeg, image/png" multiple required>
+                </div>
+            </div>
+
+            <!-- TOMBOL KIRIM -->
+            <div class="mt-8 pb-10">
+                <button type="submit" id="submitButton" class="form-button">
+                    Kirim Laporan O&M
+                </button>
+                <div id="status" class="text-center font-bold mt-4 hidden"></div>
+            </div>
+
+        </form>
+    </div>
+
+    <script>
+        // --- URL GOOGLE SCRIPT ANDA (SUDAH DITANAM) ---
+        const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbx75PgCwayj8PfRE4PXqQhf1M-GTdUqWl2XxlYtUfn-liTCGM_ZXl7xsoLvidRpgs2I/exec';
+        // ----------------------------------------------
+
+        const reportForm = document.getElementById('reportForm');
+        const statusDiv = document.getElementById('status');
+        const submitButton = document.getElementById('submitButton');
+        
+        // Auto-fill tanggal hari ini
+        document.getElementById('tanggal').value = new Date().toISOString().split('T')[0];
+        
+        // Auto-fill waktu sekarang
+        const now = new Date();
+        const timeString = now.toTimeString().split(' ')[0].substring(0,5);
+        document.getElementById('waktu').value = timeString;
+
+        reportForm.addEventListener('submit', async function(event) {
+            event.preventDefault();
+            
+            statusDiv.textContent = 'Mengirim laporan O&M, mohon tunggu...';
+            statusDiv.className = 'text-center font-bold mt-4 text-yellow-600 block';
+            submitButton.disabled = true;
+            submitButton.textContent = 'Sedang Mengirim...';
+
+            try {
+                // Kumpulkan Data Form
+                const formData = {
+                    tanggal: document.getElementById('tanggal').value,
+                    waktu: document.getElementById('waktu').value,
+                    namaPIC: document.getElementById('namaPIC').value,
+                    cuaca: document.getElementById('cuaca').value,
+                    
+                    om_func1: document.getElementById('om_func1').value,
+                    om_func2: document.getElementById('om_func2').value,
+                    om_func3: document.getElementById('om_func3').value,
+                    om_func4: document.getElementById('om_func4').value,
+                    om_func5: document.getElementById('om_func5').value,
+                    om_func_notes: document.getElementById('om_func_notes').value,
+
+                    om_env1: document.getElementById('om_env1').value,
+                    om_env2: document.getElementById('om_env2').value,
+                    om_env3: document.getElementById('om_env3').value,
+                    om_env4: document.getElementById('om_env4').value,
+
+                    om_sec1: document.getElementById('om_sec1').value,
+                    om_sec2: document.getElementById('om_sec2').value,
+                    om_sec3: document.getElementById('om_sec3').value,
+                    om_sec_notes: document.getElementById('om_sec_notes').value,
+
+                    catatanTambahan: document.getElementById('catatanTambahan').value
+                };
+
+                // Proses Foto
+                const photoFiles = document.getElementById('photoUpload').files;
+                const photoDataUrls = await readFilesAsDataUrls(photoFiles);
+
+                const payload = { formData: formData, photoDataUrls: photoDataUrls };
+
+                // Kirim ke Google Script
+                const response = await fetch(WEB_APP_URL, {
+                    method: 'POST',
+                    body: JSON.stringify(payload),
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' }
+                });
+
+                const result = await response.json();
+
+                if (result.status === 'success') {
+                    statusDiv.textContent = 'Laporan O&M Berhasil Disimpan!';
+                    statusDiv.className = 'text-center font-bold mt-4 text-green-600 block';
+                    reportForm.reset();
+                    
+                    // Reset tanggal & waktu
+                    document.getElementById('tanggal').value = new Date().toISOString().split('T')[0];
+                    document.getElementById('waktu').value = timeString;
+                    
+                    alert('Laporan berhasil terkirim!');
+                } else {
+                    throw new Error(result.message || 'Server error');
+                }
+
+            } catch (error) {
+                console.error('Error:', error);
+                statusDiv.textContent = 'Gagal mengirim: ' + error.message;
+                statusDiv.className = 'text-center font-bold mt-4 text-red-600 block';
+                alert('Gagal mengirim laporan. Periksa koneksi internet Anda.');
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = 'Kirim Laporan O&M';
+            }
+        });
+
+        // Helper: Baca File jadi Base64
+        function readFilesAsDataUrls(files) {
+            return Promise.all(Array.from(files).map(file => {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve(reader.result);
+                    reader.onerror = reject;
+                    reader.readAsDataURL(file);
+                });
+            }));
+        }
+    </script>
+</body>
+</html>
